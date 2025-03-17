@@ -1,0 +1,133 @@
+addrmap soc_ax7020b {
+    name = "AX7020B Polyphony SoC";
+    desc = "Top-level address map for AX7020B Polyphony SoC. Addresses from PS/AXI perspective. Polyphony offsets derived from cores/polyphony RTL and clib/pplib/pl_address_table.h; some fields implementation-defined.";
+
+    default regwidth = 32;
+    default accesswidth = 32;
+    littleendian;
+
+    reg reg32_rw { field { sw=rw; hw=r; } value[31:0] = 0; };
+    reg reg32_ro { field { sw=r; hw=w; } value[31:0]; };
+
+    reg video_start_r { field { sw=rw; hw=r; } value[1:0]=0; field { sw=rw; hw=r; } reserved[31:2]=0; };
+    reg fb_offset_r { field { sw=rw; hw=r; } value[11:0]=0; field { sw=rw; hw=r; } reserved[31:12]=0; };
+    reg color_mode_r { field { sw=rw; hw=r; } value[1:0]=0; field { sw=rw; hw=r; } reserved[31:2]=0; };
+    reg int_mask_r { field { sw=rw; hw=r; } value[2:0]=0; field { sw=rw; hw=r; } reserved[31:3]=0; };
+    reg front_buffer_r { field { sw=rw; hw=r; } value[0:0]=0; field { sw=rw; hw=r; } reserved[31:1]=0; };
+    reg dma_top_r { field { sw=rw; hw=r; } value[19:0]=0; field { sw=rw; hw=r; } reserved[31:20]=0; };
+    reg gpio4_rw_r { field { sw=rw; hw=r; } value[3:0]=0; field { sw=rw; hw=r; } reserved[31:4]=0; };
+    reg gpio4_tri_r { field { sw=rw; hw=r; } value[3:0]=0xF; field { sw=rw; hw=r; } reserved[31:4]=0; };
+    reg gpio4_ro_r { field { sw=r; hw=w; } value[3:0]; field { sw=r; hw=w; } reserved[31:4]; };
+    reg ip_isr_r { field { sw=rw; hw=w; } value[1:0]=0; field { sw=rw; hw=w; } reserved[31:2]=0; };
+    reg ip_ier_r { field { sw=rw; hw=r; } value[1:0]=0; field { sw=rw; hw=r; } reserved[31:2]=0; };
+
+    addrmap {
+        name = "Polyphony";
+        desc = "Polyphony 3D graphics core AXI slave window. Base 0x40000000, range 0x10000 (ip.tcl). Offsets follow pl_address_table.h/fm_sys.v.";
+
+        video_start_r VIDEO_START @ 0x0000;
+        fb_offset_r   FB0_OFFSET @ 0x0004;
+        fb_offset_r   FB1_OFFSET @ 0x0008;
+        fb_offset_r   FB0_MS_OFFSET @ 0x000C;
+        fb_offset_r   FB1_MS_OFFSET @ 0x0010;
+        color_mode_r  COLOR_MODE @ 0x0014;
+        reg32_rw      AXI_MASTER_CONFIG @ 0x0018;
+        reg32_ro      STATUS @ 0x0020;
+        reg32_rw      INT_CLEAR @ 0x0024;
+        int_mask_r    INT_MASK @ 0x0028;
+        front_buffer_r FRONT_BUFFER @ 0x002C;
+        dma_top_r     DMA_TOP_ADRS0 @ 0x0030;
+        dma_top_r     DMA_TOP_ADRS1 @ 0x0034;
+        dma_top_r     DMA_TOP_ADRS2 @ 0x0038;
+        dma_top_r     DMA_TOP_ADRS3 @ 0x003C;
+        reg32_rw      DMA_BE_LENGTH @ 0x0040;
+        reg32_rw      DMA_WD0 @ 0x0044;
+        reg32_rw      DMA_WD1 @ 0x0048;
+        reg32_rw      DMA_CTRL @ 0x004C;
+        reg32_rw      AXI_CONF @ 0x0058;
+        reg32_rw      AXI_MONITOR_WINDOW[32] @ 0x0080 += 0x4;
+
+        VIDEO_START->name = "VIDEO_START";
+        VIDEO_START->desc = "Video/start control (fm_sys.v offset 0x00).";
+        FB0_OFFSET->name = "FB0_OFFSET";
+        FB0_OFFSET->desc = "Framebuffer 0 offset.";
+        FB1_OFFSET->name = "FB1_OFFSET";
+        FB1_OFFSET->desc = "Framebuffer 1 offset.";
+        FB0_MS_OFFSET->name = "FB0_MS_OFFSET";
+        FB0_MS_OFFSET->desc = "Framebuffer 0 multisample offset.";
+        FB1_MS_OFFSET->name = "FB1_MS_OFFSET";
+        FB1_MS_OFFSET->desc = "Framebuffer 1 multisample offset.";
+        COLOR_MODE->name = "COLOR_MODE";
+        COLOR_MODE->desc = "Color mode configuration.";
+        AXI_MASTER_CONFIG->name = "AXI_MASTER_CONFIG";
+        AXI_MASTER_CONFIG->desc = "AXI master config (PP_AXI_MASTER_CONFIG_DEF).";
+        STATUS->name = "STATUS";
+        STATUS->desc = "Status register (PP_STATUS_DEF), implementation-defined bits.";
+        INT_CLEAR->name = "INT_CLEAR";
+        INT_CLEAR->desc = "Interrupt clear (PP_INT_CLEAR_DEF).";
+        INT_MASK->name = "INT_MASK";
+        INT_MASK->desc = "Interrupt mask (PP_INT_MASK_DEF).";
+        FRONT_BUFFER->name = "FRONT_BUFFER";
+        FRONT_BUFFER->desc = "Front buffer select/status (PP_FRONT_BUFFER_DEF).";
+        DMA_TOP_ADRS0->name = "DMA_TOP_ADRS0";
+        DMA_TOP_ADRS0->desc = "DMA top address 0.";
+        DMA_TOP_ADRS1->name = "DMA_TOP_ADRS1";
+        DMA_TOP_ADRS1->desc = "DMA top address 1.";
+        DMA_TOP_ADRS2->name = "DMA_TOP_ADRS2";
+        DMA_TOP_ADRS2->desc = "DMA top address 2.";
+        DMA_TOP_ADRS3->name = "DMA_TOP_ADRS3";
+        DMA_TOP_ADRS3->desc = "DMA top address 3.";
+        DMA_BE_LENGTH->name = "DMA_BE_LENGTH";
+        DMA_BE_LENGTH->desc = "DMA byte enable/length; packing implementation-defined.";
+        DMA_WD0->name = "DMA_WD0";
+        DMA_WD0->desc = "DMA write data 0.";
+        DMA_WD1->name = "DMA_WD1";
+        DMA_WD1->desc = "DMA write data 1.";
+        DMA_CTRL->name = "DMA_CTRL";
+        DMA_CTRL->desc = "DMA control/start (PP_DMA_CTRL_DEF).";
+        AXI_CONF->name = "AXI_CONF";
+        AXI_CONF->desc = "AXI cache/user config (PP_AXI_CONF_DEF, 0x58).";
+        AXI_MONITOR_WINDOW->name = "AXI_MONITOR_WINDOW";
+        AXI_MONITOR_WINDOW->desc = "AXI monitor window 0x80..; present when USE_AXI_MONITOR enabled.";
+    } polyphony @ 0x4000_0000;
+
+    addrmap {
+        name = "AXI GPIO Buttons";
+        desc = "Xilinx AXI GPIO for 4 push buttons. Standard AXI GPIO map (PG144). Base 0x81200000.";
+        gpio4_ro_r GPIO_DATA @ 0x0000;
+        gpio4_tri_r GPIO_TRI @ 0x0004;
+        gpio4_ro_r GPIO2_DATA @ 0x0008;
+        gpio4_tri_r GPIO2_TRI @ 0x000C;
+        reg32_rw GIER @ 0x011C;
+        ip_isr_r IP_ISR @ 0x0120;
+        ip_ier_r IP_IER @ 0x0128;
+    } axi_gpio_btn @ 0x8120_0000;
+
+    addrmap {
+        name = "AXI GPIO LEDs";
+        desc = "Xilinx AXI GPIO for 4 LEDs. Standard AXI GPIO map (PG144). Base 0x81210000.";
+        gpio4_rw_r GPIO_DATA @ 0x0000;
+        gpio4_rw_r GPIO_TRI @ 0x0004;
+        gpio4_rw_r GPIO2_DATA @ 0x0008;
+        gpio4_tri_r GPIO2_TRI @ 0x000C;
+        reg32_rw GIER @ 0x011C;
+        ip_isr_r IP_ISR @ 0x0120;
+        ip_ier_r IP_IER @ 0x0128;
+    } axi_gpio_led @ 0x8121_0000;
+
+    addrmap {
+        name = "PS I2C1 / HDMI DDC";
+        desc = "Zynq-7000 PS I2C1 for HDMI DDC over EMIO. Base 0xE0005000 (ps_config.tcl). Standard Cadence/Zynq I2C map; see Zynq-7000 TRM.";
+        reg32_rw CONTROL @ 0x0000;
+        reg32_rw STATUS @ 0x0004;
+        reg32_rw ADDRESS @ 0x0008;
+        reg32_rw DATA @ 0x000C;
+        reg32_rw INTERRUPT_STATUS @ 0x0010;
+        reg32_rw TRANSFER_SIZE @ 0x0014;
+        reg32_rw SLAVE_MON_PAUSE @ 0x0018;
+        reg32_rw TIME_OUT @ 0x001C;
+        reg32_rw INTERRUPT_MASK @ 0x0020;
+        reg32_rw INTERRUPT_ENABLE @ 0x0024;
+        reg32_rw INTERRUPT_DISABLE @ 0x0028;
+    } ps_i2c1 @ 0xE000_5000;
+};
