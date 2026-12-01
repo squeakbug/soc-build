@@ -1,0 +1,39 @@
+# yocto
+.repo/
+sources/
+build/
+sdt/
+edf-init-build-env
+setupsdk
+meta-polyphony/conf/machine/
+meta-polyphony/conf/multiconfig/
+meta-polyphony/conf/dts/
+image/
+
+# vitis
+vitis_journal.py
+
+# vivado
+*.bin
+*.bit
+*.dcp
+*.pb
+*.prm
+*.rpt
+*.rpx
+*.xsa
+clockInfo.txt
+ip/
+mini_isp.cache/
+mini_isp.gen/
+mini_isp.hw/
+mini_isp.ip_user_files/
+mini_isp.runs/
+mini_isp.sim/
+mini_isp.srcs/
+mini_isp.xpr
+mini_isp.hwdef
+reports/
+*.log
+*.jou
+.Xil/

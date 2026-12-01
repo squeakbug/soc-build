@@ -1,12 +1,14 @@
 # soc-build
 
-
 ## Example 1
 
 
 ```sh
 # Export environment variables
 source site-setup.sh
+## Забавно, что шрифты нужны для запуска gw_sh
+export LD_PRELOAD=/usr/lib/x86_64-linux-gnu/libfreetype.so
+export LD_LIBRARY_PATH=~/Gowin/Gowin_V1.9.12.04/IDE/lib
 # Build environment
 ./build.sh env create
 source ${SYNTH}/venv/bin/activate
@@ -26,8 +28,8 @@ mem_read 0x80010050 0x8
 ```sh
 source site-setup.sh
 ./build.sh install-tool yocto-xilinx
-cd implement/polyphony/ax7020b/software
-./build.sh all
+cd implement
+./build.sh polyphony ax7020b all
 ```
 
 ## Sources

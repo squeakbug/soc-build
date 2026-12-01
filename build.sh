@@ -176,7 +176,7 @@ init_tool()
     buildroot)
         git clone https://gitlab.com/buildroot.org/buildroot/ ${SYNTH}/buidroot
         ;;
-    yocto)
+    yocto-poky)
         pushd ${SYNTH}
         mkdir -p yocto
         cd yocto
@@ -184,6 +184,7 @@ init_tool()
         ./bitbake/bin/bitbake-setup init
         popd
         ;;
+    # TODO: move to implement
     yocto-xilinx)
         mkdir -p "${SYNTH}/bin"
         local xilinx_release="${XLNX_RELEASE:-rel-v2026.2}"
@@ -204,6 +205,20 @@ init_tool()
         ;;
     openocd)
         apt install openocd
+        ;;
+    openfpgaloader)
+        _check_system_req
+        pushd ${SYNTH}
+        if [[ ! -e openFPGALoader ]]; then
+            git clone https://github.com/trabucayre/openFPGALoader.git
+        fi
+        cd openFPGALoader
+        git submodule update --init --recursive
+        mkdir -p build && cd build
+        cmake ..
+        make -j ${NUM_THREADS}
+        make install
+        popd
         ;;
     riscv32)
         pushd ${SYNTH}
@@ -245,7 +260,7 @@ _check_core()
     local corename="$1"
 
     case "${corename}" in
-    polyphony|wf3d|vortex|skybox|vivado-library|rasterix)
+    polyphony|wf3d|vortex|skybox|vivado-library|rasterix|mini-isp)
         ;;
     *)
         echo "No core with name ${corename}"
@@ -278,6 +293,9 @@ init_core()
         ;;
     rasterix)
         git clone --recursive https://github.com/ToNi3141/RasterIX cores/rasterix
+        ;;
+    mini-isp)
+        git clone https://github.com/amd/mini-isp cores/mini-isp
         ;;
     esac
 }
@@ -336,11 +354,13 @@ Available values for <tool-name>:
     qemu          - emulator
     renode        - emulator
     openocd       - debugger + scripts
+    openfpgaloader - FPGA bitstream loader
     opensbi       - system execution environment
     barebox       - barebox sources
     zephyr        - zephyr sources
     linux         - linux sources
-    yocto-xilinx  - Xilinx Yocto workspace in $SYNTH
+    yocto-poky    - Poky Yocto build env in $SYNTH
+    yocto-xilinx  - Xilinx Yocto build env in $SYNTH
     sdtgen        - system-device-tree-xlnx sources (def: xlnx_rel_v2026.2)
     riscv32       - prebuilt baremetal toolchain for RV
     riscv32-linux - prebuilt RV toolchain for linux env
@@ -356,6 +376,7 @@ Available values for <core-name>:
     skybox    - GPGPU + Polygon rasterizer with shaders
     vivado-library - Digilent Vivado IP blocks
     rasterix      - RasterIX rasterizer
+    mini-isp      - Mini-ISP image signal processor
 
 EOF
 }

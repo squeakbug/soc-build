@@ -50,6 +50,7 @@ cores/vortex/
 cores/skybox/
 cores/vivado-library/
 cores/rasterix/
+cores/mini-isp/
 
 docs/rdl/.venv/
 docs/rdl/out/
