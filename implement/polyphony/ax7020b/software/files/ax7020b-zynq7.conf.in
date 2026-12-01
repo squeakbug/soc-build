@@ -1,0 +1,17 @@
+require conf/machine/@MACHINE_INCLUDE@
+
+HDF_EXT = "xsa"
+HDF_BASE = "file://"
+HDF_PATH = "@XSA_PATH@"
+
+SERIAL_CONSOLES = "115200;ttyPS0"
+YAML_CONSOLE_DEVICE_CONFIG:pn-device-tree = "ps7_uart_1"
+YAML_SERIAL_CONSOLE_STDIN:pn-fsbl-firmware = "ps7_uart_1"
+YAML_SERIAL_CONSOLE_STDOUT:pn-fsbl-firmware = "ps7_uart_1"
+
+UBOOT_MACHINE = "xilinx_zynq_virt_defconfig"
+
+IMAGE_FSTYPES = "wic"
+IMAGE_BOOT_FILES += " @BITSTREAM_NAME@"
+MACHINE_ESSENTIAL_EXTRA_RDEPENDS += " bitstream"
+WKS_FILES = "xilinx-default-sd.wks"
